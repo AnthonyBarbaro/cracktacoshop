@@ -251,12 +251,17 @@ test("enabling consent hands focus to a surviving viewer control only when the r
   assert.equal(closeFocusCount, 1);
 });
 
-test("the existing profile and follow section remains before the reels in the footer", () => {
+test("the footer keeps the Instagram profile when reels are hidden", () => {
   const Footer = createSourceLoader({ require: cssBoundary })("src/components/SiteFooter.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Footer));
   assert.match(html, /Prime on Instagram/);
   assert.match(html, /Follow @primetacoshop/);
   assert.ok(html.indexOf("Prime on Instagram") < html.indexOf('aria-label="Prime Taco Shop reels"'));
+
+  const homeFooter = renderToStaticMarkup(React.createElement(Footer, { variant: "minimal", showReels: false }));
+  assert.match(homeFooter, /Prime on Instagram/);
+  assert.match(homeFooter, /Follow @primetacoshop/);
+  assert.doesNotMatch(homeFooter, /aria-label="Prime Taco Shop reels"/);
 });
 
 test("reel embed owns its provider DOM, clears it on close, and ignores callbacks after consent is revoked", () => {

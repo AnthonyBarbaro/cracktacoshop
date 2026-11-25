@@ -38,7 +38,7 @@ export default function HomePage(): ReactElement {
     <>
       <SiteHeader />
       <HomeContent />
-      <SiteFooter variant="minimal" />
+      <SiteFooter variant="minimal" showReels={false} />
     </>
   );
 }

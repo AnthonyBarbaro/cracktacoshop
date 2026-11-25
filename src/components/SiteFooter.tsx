@@ -14,9 +14,10 @@ import { getMenuHref } from "@/lib/menu-link";
 
 type Props = {
   variant?: "default" | "minimal";
+  showReels?: boolean;
 };
 
-export default function SiteFooter({ variant = "minimal" }: Props): ReactElement {
+export default function SiteFooter({ variant = "minimal", showReels = true }: Props): ReactElement {
   const footerLinks = [
     { href: "/locations", label: "Locations" },
     { href: "/catering", label: "Catering" },
@@ -29,7 +30,7 @@ export default function SiteFooter({ variant = "minimal" }: Props): ReactElement
     return (
       <footer className="site-footer is-editorial">
         <InstagramSection />
-        <InstagramReelsSection />
+        {showReels && <InstagramReelsSection />}
         <div className="section-shell footer-main">
           <div className="footer-brand">
             <p className="footer-description">{site.tagline}<br />San Diego, California.</p>
