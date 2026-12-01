@@ -88,6 +88,8 @@ export default async function LocationPage({ params }: LocationPageProps): Promi
   const mapEmbedUrl = getGoogleMapsEmbedUrl({
     address: location.address,
     placeId: location.placeId,
+    latitude: location.latitude,
+    longitude: location.longitude,
     apiKey: googleMapsApiKey,
   });
   const pickupOrderUrl = location.toastUrl;

@@ -10,6 +10,8 @@ type MapsDirectionsOptions = MapsLocation & {
 
 type MapsEmbedOptions = MapsLocation & {
   apiKey?: string;
+  latitude?: number;
+  longitude?: number;
 };
 
 export function getGoogleMapsSearchUrl({
@@ -53,14 +55,23 @@ export function getGoogleMapsEmbedUrl({
   address,
   placeId,
   apiKey,
+  latitude,
+  longitude,
 }: MapsEmbedOptions): string {
   const normalizedPlaceId = placeId?.trim();
   const normalizedApiKey = apiKey?.trim();
-  const query = normalizedPlaceId ? `place_id:${normalizedPlaceId}` : address;
+  const coordinates = Number.isFinite(latitude) && Number.isFinite(longitude)
+    ? `${latitude},${longitude}`
+    : undefined;
 
   if (normalizedApiKey) {
-    return `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(normalizedApiKey)}&q=${encodeURIComponent(query)}`;
+    const query = normalizedPlaceId ? `place_id:${normalizedPlaceId}` : address;
+    const center = coordinates ? `&center=${encodeURIComponent(coordinates)}` : "";
+    return `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(normalizedApiKey)}&q=${encodeURIComponent(query)}${center}&zoom=15`;
   }
 
-  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+  // The keyless embed needs coordinates or an address rather than a place_id query.
+  const query = coordinates ?? address;
+  const center = coordinates ? `&ll=${encodeURIComponent(coordinates)}` : "";
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}${center}&z=15&output=embed`;
 }

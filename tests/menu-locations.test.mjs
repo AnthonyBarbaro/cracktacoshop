@@ -151,7 +151,37 @@ test("map location choices update the shared store, selected card, and map witho
   assert.equal(findElements(selectedCard, (element) => element.type?.name === "LocationOpenBadge")[0].props.slug, coronado.slug);
   const map = findElements(updated, (element) => element.type?.name === "GoogleMapEmbed")[0];
   const maps = harness.load("src/lib/google-maps.ts");
-  assert.equal(map.props.src, maps.getGoogleMapsEmbedUrl({ address: coronado.address, placeId: coronado.placeId, apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() }));
+  assert.equal(map.props.src, maps.getGoogleMapsEmbedUrl({ ...coronado, apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() }));
+});
+
+test("selecting each shop centers its map and sets a local zoom", () => {
+  const harness = makeMapHarness();
+  for (const location of harness.locations) {
+    const button = findElements(harness.render(), (element) => element.props["aria-label"] === `Show ${location.name} on the map`)[0];
+    button.props.onClick();
+    const map = findElements(harness.render(), (element) => element.type?.name === "GoogleMapEmbed")[0];
+    const url = new URL(map.props.src);
+    const hasApiKey = url.searchParams.has("key");
+
+    assert.equal(map.props.title, `${location.name} map`);
+    assert.equal(url.searchParams.get(hasApiKey ? "center" : "ll"), `${location.latitude},${location.longitude}`);
+    assert.equal(url.searchParams.get(hasApiKey ? "zoom" : "z"), "15");
+  }
+});
+
+test("each location detail page centers its embedded map on that shop", async () => {
+  const load = createPageLoader("/locations");
+  const Page = load("src/app/locations/[slug]/page.tsx").default;
+  const { locations } = load("src/data/locations.ts");
+  for (const location of locations) {
+    const page = await Page({ params: Promise.resolve({ slug: location.slug }) });
+    const map = findElements(page, (element) => element.type?.name === "GoogleMapEmbed")[0];
+    const url = new URL(map.props.src);
+    const hasApiKey = url.searchParams.has("key");
+
+    assert.equal(url.searchParams.get(hasApiKey ? "center" : "ll"), `${location.latitude},${location.longitude}`);
+    assert.equal(url.searchParams.get(hasApiKey ? "zoom" : "z"), "15");
+  }
 });
 
 test("mobile location disclosure closes on selection or Escape and restores focus to its control", () => {

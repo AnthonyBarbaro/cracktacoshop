@@ -42,6 +42,8 @@ export default function LocationsMapPanel({ locations }: Props): ReactElement | 
   const embedSrc = getGoogleMapsEmbedUrl({
     address: activeLocation.address,
     placeId: activeLocation.placeId,
+    latitude: activeLocation.latitude,
+    longitude: activeLocation.longitude,
     apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim(),
   });
 
