@@ -145,8 +145,7 @@ const locationDetails: Omit<Location, "hours" | "address">[] = [
     menuHighlights: ["Tri-tip tacos", "Tri-tip burritos", "Al pastor tacos", "Bean and cheese burritos"],
     image: "/images/coronado.jpg",
     menuUrl: "/menu/coronado/embed",
-    toastUrl:
-      "https://order.toasttab.com/online/crack-taco-coronado-1009-orange-avenue",
+    toastUrl: "https://order.toasttab.com/online/prime-taco-coronado",
     doorDash:
       "https://www.doordash.com/store/crack-taco-shop-coronado-37348553/",
     grubHub:
