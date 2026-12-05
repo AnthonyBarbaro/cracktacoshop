@@ -56,33 +56,36 @@ test("primary navigation opens Toast for the selected shop or Mission Valley by 
 
 test("header and footer links keep their destinations without automatically prefetching route assets", () => {
   const { locations } = createPageLoader("/")("src/data/locations.ts");
-  const selectedLocation = locations[2];
+  const selectedLocation = locations[0];
   const captured = [];
   const load = createPageLoader("/", selectedLocation, { captureLinkProps: (props) => captured.push(props) });
   const Header = load("src/components/SiteHeader.tsx").default;
   const Footer = load("src/components/SiteFooter.tsx").default;
 
-  renderToStaticMarkup(createElement(Header));
+  const header = renderToStaticMarkup(createElement(Header));
+  assert.equal([...header.matchAll(new RegExp(`href="${selectedLocation.toastUrl}"`, "g"))].length, 3);
   assert.deepEqual(captured.map(({ href }) => href), [
-    "/", selectedLocation.toastUrl, "/locations", "/catering",
-    selectedLocation.toastUrl, "/locations", "/catering",
+    "/", "/locations", "/catering", "/locations", "/catering",
   ]);
   for (const { prefetch } of captured) assert.equal(prefetch, false);
 
   const commonFooterHrefs = ["/locations", "/catering", "/our-story", "/careers", "/faq", "/order-online"];
   for (const variant of ["minimal", "default"]) {
     captured.length = 0;
-    renderToStaticMarkup(createElement(Footer, { variant }));
+    const footer = renderToStaticMarkup(createElement(Footer, { variant }));
     const expected = variant === "minimal" ? [
       ...commonFooterHrefs.slice(0, -1),
       ...locations.map((location) => `/locations/${location.slug}`),
       commonFooterHrefs.at(-1),
     ] : [
       ...commonFooterHrefs,
-      ...locations.flatMap((location) => [`/locations/${location.slug}`, location.toastUrl]),
+      ...locations.map((location) => `/locations/${location.slug}`),
     ];
     assert.deepEqual(captured.map(({ href }) => href), expected);
     for (const { prefetch } of captured) assert.equal(prefetch, false);
+    if (variant === "default") {
+      for (const location of locations) assert.ok(footer.includes(`href="${location.toastUrl}"`));
+    }
   }
 });
 

@@ -26,7 +26,7 @@ export function getLocationRestaurantSchema(location: Location): Record<string, 
       addressCountry: "US",
     },
     openingHoursSpecification: getLocationOpeningHoursSpecification(location.slug),
-    hasMenu: getMenuHref(location),
+    hasMenu: new URL(getMenuHref(location), site.url).href,
     parentOrganization: { "@id": `${site.url}/#organization` },
     sameAs: [site.instagram],
   };

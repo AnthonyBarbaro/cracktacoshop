@@ -101,9 +101,9 @@ export default function SiteFooter({ variant = "minimal", showReels = true }: Pr
                     <SiteIcon name="phone" className="h-4 w-4" />{location.phone}
                   </a>
                 )}
-                <Link href={getMenuHref(location)} prefetch={false} aria-label={`View ${location.name} menu`} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline hover:underline-offset-4">
+                <a href={getMenuHref(location)} aria-label={`View ${location.name} menu`} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline hover:underline-offset-4">
                   View menu<SiteIcon name="arrow" className="h-4 w-4" />
-                </Link>
+                </a>
               </div>
             </li>
           ))}

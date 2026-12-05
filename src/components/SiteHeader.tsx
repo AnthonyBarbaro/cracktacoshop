@@ -78,8 +78,8 @@ export default function SiteHeader({
     () => locations.find((location) => location.slug === shoppingSlug),
     [shoppingSlug],
   );
+  const menuHref = getMenuHref(shoppingLocation);
   const links = [
-    { href: getMenuHref(shoppingLocation), label: "Menu" },
     { href: "/locations", label: "Locations" },
     { href: "/catering", label: "Catering" },
   ];
@@ -249,6 +249,7 @@ export default function SiteHeader({
           </Link>
 
           <nav className={styles.navigation} aria-label="Primary navigation">
+            <a href={menuHref} className={styles.navigationLink}>Menu</a>
             {links.map((link) => (
               <Link key={link.href} href={link.href} prefetch={false} className={styles.navigationLink} aria-current={isLinkActive(link.href) ? "page" : undefined}>
                 {link.label}
@@ -398,6 +399,7 @@ export default function SiteHeader({
           ) : (
             <>
               <nav aria-label="Site sections" className="drawer-links">
+                <a href={menuHref} onClick={closeMenu}>Menu<SiteIcon name="arrow" /></a>
                 {links.map((link) => (
                     <Link key={link.href} href={link.href} prefetch={false} aria-current={isLinkActive(link.href) ? "page" : undefined} onClick={closeMenu}>
                     {link.label}<SiteIcon name="arrow" />

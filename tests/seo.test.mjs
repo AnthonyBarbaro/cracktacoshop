@@ -66,7 +66,7 @@ test("location HTML contains useful menu text and only its own resolved Restaura
       assert.equal(schema["@type"], "Restaurant");
       assert.equal(schema["@id"], `https://primetacoshop.com/locations/${location.slug}#restaurant`);
       assert.equal(schema.name, `Prime Taco Shop ${location.name}`);
-      assert.equal(schema.hasMenu, location.toastUrl);
+      assert.equal(schema.hasMenu, new URL(location.toastUrl, "https://primetacoshop.com").href);
       assert.equal(schema.aggregateRating, undefined);
       assert.equal(schema.geo, undefined);
       assert.equal(schema.priceRange, undefined);

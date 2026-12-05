@@ -1,5 +1,10 @@
 export const daysOfWeek = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
+export const missionValleyToastUrls = {
+  preferred: "https://order.toasttab.com/online/prime-taco-mission-valley",
+  current: "https://order.toasttab.com/online/crack-taco-mission-valley-4242-camino-del-rio-north-28",
+};
+
 type DayOfWeek = (typeof daysOfWeek)[number];
 type DailyOpeningHours = { opens: string; closes: string };
 type WeeklyOpeningHours = DailyOpeningHours & { dayOfWeek: DayOfWeek[] };
@@ -55,8 +60,7 @@ const locationDetails: Omit<Location, "hours" | "address">[] = [
     menuHighlights: ["Tri-tip tacos", "Tri-tip burritos", "Tri-tip breakfast burritos", "Breakfast bowls"],
     image: "/images/mission.jpg",
     menuUrl: "/menu/mission-valley/embed",
-    toastUrl:
-      "https://order.toasttab.com/online/crack-taco-mission-valley-4242-camino-del-rio-north-28",
+    toastUrl: "/order-online/mission-valley",
     doorDash:
       "https://www.doordash.com/store/crack-taco-shop-san-diego-841981/44392947/",
     grubHub:

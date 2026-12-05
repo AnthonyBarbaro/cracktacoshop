@@ -217,9 +217,9 @@ export default async function LocationPage({ params }: LocationPageProps): Promi
             </ul>
             <p className="text-sm text-neutral-600">Check Toast for current prices, menu availability and pickup times.</p>
             <div className="flex flex-wrap gap-2">
-              <Link href={menuUrl} className="brand-btn w-full px-4 py-3 text-sm sm:w-auto">
+              <a href={menuUrl} className="brand-btn w-full px-4 py-3 text-sm sm:w-auto">
                 Open Full Menu
-              </Link>
+              </a>
             </div>
           </section>
         </div>

@@ -29,7 +29,7 @@ export default function LocationCard({ location }: Props): ReactElement {
         <p className="mt-4 text-sm text-neutral-600">{location.address}</p>
         <p className="mt-2 text-sm text-neutral-600">{location.hours}</p>
         <div className="location-card-actions">
-          <Link href={getMenuHref(location)} className="brand-btn px-5 py-3 text-sm">View menu<SiteIcon name="arrow" /></Link>
+          <a href={getMenuHref(location)} className="brand-btn px-5 py-3 text-sm">View menu<SiteIcon name="arrow" /></a>
           <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="brand-btn-muted px-5 py-3 text-sm" aria-label={`Directions to ${location.name} (opens in a new tab)`}>Directions<SiteIcon name="pin" /></a>
         </div>
         <div className="location-card-details">
