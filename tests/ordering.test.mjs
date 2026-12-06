@@ -2,80 +2,21 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { createSourceLoader, loadSourceModule } from "./helpers.mjs";
-const { locations, missionValleyToastUrls } = loadSourceModule("src/data/locations.ts");
+const { locations } = loadSourceModule("src/data/locations.ts");
 
 test("menu links always open each shop’s Toast menu, defaulting to Mission Valley", () => {
   const { getMenuHref } = loadSourceModule("src/lib/menu-link.ts");
-  assert.equal(getMenuHref(), locations[0].toastUrl);
+  assert.equal(getMenuHref(), "https://order.toasttab.com/online/prime-taco-mission-valley");
 
   for (const location of locations) {
     assert.equal(getMenuHref(location), location.toastUrl);
+    assert.equal(new URL(location.toastUrl).hostname, "order.toasttab.com");
     if (location.slug === "mission-valley") {
-      assert.equal(location.toastUrl, "/order-online/mission-valley");
-    } else {
-      assert.equal(new URL(location.toastUrl).hostname, "order.toasttab.com");
+      assert.equal(location.toastUrl, "https://order.toasttab.com/online/prime-taco-mission-valley");
     }
   }
 
   assert.equal(getMenuHref({ slug: "example", menuUrl: "/menu/example/embed" }), locations[0].toastUrl);
-});
-
-test("Mission Valley redirects to the new Toast menu when it opens and checks again after a minute", async () => {
-  const { preferred, current } = missionValleyToastUrls;
-  const checked = [];
-  let now = 0;
-  let preferredStatus = 404;
-  const { GET } = loadSourceModule("src/app/order-online/mission-valley/route.ts", {
-    AbortSignal,
-    Date: class extends Date { static now() { return now; } },
-    fetch: async (url) => {
-      checked.push(url);
-      const status = url === preferred ? preferredStatus : 200;
-      return new Response('<title>Order Online | Prime Taco Shop - Mission Valley</title>', { status });
-    },
-  });
-
-  const [first, simultaneous] = await Promise.all([GET(), GET()]);
-  assert.equal(first.status, 307);
-  assert.equal(first.headers.get("Cache-Control"), "no-store");
-  assert.equal(first.headers.get("Location"), current);
-  assert.equal(simultaneous.headers.get("Location"), current);
-  assert.deepEqual(checked, [preferred, current]);
-
-  preferredStatus = 200;
-  now = 59_999;
-  assert.equal((await GET()).headers.get("Location"), current);
-  now = 60_000;
-  assert.equal((await GET()).headers.get("Location"), preferred);
-  preferredStatus = 404;
-  now = 120_000;
-  assert.equal((await GET()).headers.get("Location"), current);
-});
-
-test("Mission Valley handles Toast challenges, outages, and pages that do not show the right menu", async () => {
-  const { preferred, current } = missionValleyToastUrls;
-  const cases = [
-    { statuses: [403, 403], destination: current },
-    { statuses: [503, 200], destination: current },
-    { statuses: [404, 410], destination: "/locations/mission-valley" },
-    { statuses: [200, 404], destination: preferred },
-    { statuses: [200, 200], newTitle: "Page Not Found", destination: current },
-    { statuses: [200, 200], newTitle: "Order Online | Another Restaurant", destination: current },
-    { statuses: [null, 200], destination: current },
-  ];
-
-  for (const { statuses, newTitle, destination } of cases) {
-    const { GET } = loadSourceModule("src/app/order-online/mission-valley/route.ts", {
-      AbortSignal,
-      fetch: async (url) => {
-        const status = statuses[url === preferred ? 0 : 1];
-        if (status === null) throw new DOMException("Timed out", "TimeoutError");
-        const title = (url === preferred && newTitle) || "Order Online | Prime Taco Shop - Mission Valley";
-        return new Response(`<title>${title}</title>`, { status });
-      },
-    });
-    assert.equal((await GET()).headers.get("Location"), destination, newTitle ?? statuses.join("/"));
-  }
 });
 
 test("each shop keeps its own menu prices and identifies printed reference prices", () => {
