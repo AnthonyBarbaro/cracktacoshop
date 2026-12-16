@@ -114,7 +114,7 @@ const locationDetails: Omit<Location, "hours" | "address">[] = [
     menuHighlights: ["Tri-tip tacos", "Tri-tip burritos", "Tri-tip breakfast burritos", "Chilaquiles"],
     image: "/images/encinitas.jpg",
     menuUrl: "/menu/encinitas/embed",
-    toastUrl: "https://order.toasttab.com/online/prime-taco-eninitas",
+    toastUrl: "https://order.toasttab.com/online/prime-taco-encinitas",
     doorDash:
       "https://www.doordash.com/store/crack-taco-shop-encinitas-37348759/86793947/",
     grubHub:
