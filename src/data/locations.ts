@@ -88,8 +88,7 @@ const locationDetails: Omit<Location, "hours" | "address">[] = [
     menuHighlights: ["Tri-tip tacos", "Tri-tip burritos", "Tri-tip quesadillas", "Rolled tacos"],
     image: "/images/seaport-village.jpg",
     menuUrl: "/menu/seaport-village/embed",
-    toastUrl:
-      "https://order.toasttab.com/online/crack-taco-seaport-village-849-w-harbor-dr-c5-d",
+    toastUrl: "https://order.toasttab.com/online/prime-taco-seaport-village",
     doorDash: "https://www.doordash.com/store/crack-taco-seaport-san-diego-26279990/74477548/",
     grubHub: "https://www.grubhub.com/restaurant/crack-taco-shop-817-w-harbor-dr-san-diego/11891120",
     uberEats:
@@ -115,8 +114,7 @@ const locationDetails: Omit<Location, "hours" | "address">[] = [
     menuHighlights: ["Tri-tip tacos", "Tri-tip burritos", "Tri-tip breakfast burritos", "Chilaquiles"],
     image: "/images/encinitas.jpg",
     menuUrl: "/menu/encinitas/embed",
-    toastUrl:
-      "https://order.toasttab.com/online/crack-taco-encinitas-110-leucadia-boulevard",
+    toastUrl: "https://order.toasttab.com/online/prime-taco-eninitas",
     doorDash:
       "https://www.doordash.com/store/crack-taco-shop-encinitas-37348759/86793947/",
     grubHub:
